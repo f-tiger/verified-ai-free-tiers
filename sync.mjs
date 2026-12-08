@@ -5,10 +5,14 @@
 // a stale sentence is better than a crashed sync that stops the limits tables updating too.
 import { readFileSync, writeFileSync } from 'node:fs';
 const base = 'https://baipiaoji.com';
+const SYNC_HEADERS = {
+  'user-agent': 'FleetAnalyticsProbe/1.0 (+https://github.com/f-tiger/verified-ai-free-tiers)',
+};
 const warn = (m) => console.log('WARN:', m);
-const getJson = async (url, init) => {
+const getJson = async (url, init = {}) => {
   try {
-    const r = await fetch(url, init);
+    const headers = url.startsWith(base) ? { ...SYNC_HEADERS, ...init.headers } : init.headers;
+    const r = await fetch(url, { ...init, headers });
     if (!r.ok) { warn(`${url} -> HTTP ${r.status}`); return null; }
     return await r.json();
   } catch (e) { warn(`${url} -> ${e.message}`); return null; }
@@ -19,9 +23,13 @@ const swap = (text, re, fn, label) => {
 };
 
 // 1. Verified limits: data files + both tables (unchanged behaviour).
-const data = await (await fetch(base + '/limits.json')).json();
+const limitsRes = await fetch(base + '/limits.json', { headers: SYNC_HEADERS });
+if (!limitsRes.ok) throw new Error(`${base}/limits.json -> HTTP ${limitsRes.status}`);
+const data = await limitsRes.json();
 writeFileSync('limits.json', JSON.stringify(data, null, 2));
-writeFileSync('limits.md', await (await fetch(base + '/limits.md')).text());
+const limitsMdRes = await fetch(base + '/limits.md', { headers: SYNC_HEADERS });
+if (!limitsMdRes.ok) throw new Error(`${base}/limits.md -> HTTP ${limitsMdRes.status}`);
+writeFileSync('limits.md', await limitsMdRes.text());
 const row = (t) => `| [${t.name}](${base}/en/tools/${t.slug}.html) | ${String(t.quota).replace(/\|/g, '\\|')} | ${t.checked} |`;
 const rowZh = (t) => `| [${t.name}](${t.page}) | ${String(t.quota).replace(/\|/g, '\\|')} | ${t.checked} |`;
 let readme = readFileSync('README.md', 'utf8');

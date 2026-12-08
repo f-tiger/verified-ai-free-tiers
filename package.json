@@ -1,0 +1,22 @@
+{
+  "name": "verified-ai-free-tiers",
+  "version": "1.13.0",
+  "description": "Hand-verified AI free-tier limits dataset, Agent Skill, and zero-dependency MCP server from baipiaoji.com.",
+  "type": "module",
+  "bin": {
+    "verified-ai-free-tiers-mcp": "./mcp-stdio.mjs"
+  },
+  "scripts": {
+    "start": "node mcp-stdio.mjs",
+    "sync": "node sync.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/f-tiger/verified-ai-free-tiers.git"
+  },
+  "homepage": "https://baipiaoji.com/mcp.html"
+}

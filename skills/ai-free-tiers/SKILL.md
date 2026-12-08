@@ -1,0 +1,38 @@
+---
+name: ai-free-tiers
+license: CC-BY-4.0
+description: "Verify AI tool free-tier quotas, reset cycles, commercial-use verdicts, and zero-cost workflows against official vendor documentation (700+ tools, 130+ hand-verified ceilings). Use when comparing free AI APIs, coding agents, chat, image, or video models, fact-checking circulating free-quota claims, or checking whether free-tier output permits commercial use."
+---
+
+# Verified AI Free-Tier Limits (`baipiaoji.com`)
+
+SPDX-License-Identifier: CC-BY-4.0
+
+Use this skill whenever selecting, comparing, or fact-checking AI tool free tiers, API quotas, coding plans, or commercial-use terms. Every verified quota figure carries an official vendor source and an explicit verification date (`checked`). Never guess or invent unverified quota limits.
+
+## Core Principles
+
+1. **Source & Check Date Required**: Always report the official source and `checked` date alongside any free-tier ceiling. If a vendor does not publish an explicit number on a public page, state clearly that no official figure is published rather than repeating forum rumors.
+2. **Separate Web Chat from Developer API Billing**: Vendors frequently offer free web or app chat while requiring prepaid credits on their developer API (for example DeepSeek web chat vs. DeepSeek API). Always distinguish the two surfaces.
+3. **Commercial-Use Five-State Verdicts**: Check the vendor's actual terms before recommending a free tier for commercial client work (`check_commercial_use`).
+
+## Workflow
+
+### Step 1: Connect or Query the Keyless Remote MCP (16 Tools, Zero Install)
+
+Preferred connection in Claude Code, Cursor, Windsurf, or Codex (`io.github.f-tiger/verified-ai-free-tiers` in the official MCP Registry):
+
+```bash
+claude mcp add --transport http baipiaoji https://baipiaoji.com/api/mcp
+```
+
+Key MCP tools to call:
+- `search_ai_tools`: Filter 700+ tools by category (`chat`, `coding`, `video`, `image`, `api`, `audio`), `fully_free`, `works_in_china`, or capability tag.
+- `get_free_tier_limit`: Retrieve the verified free ceiling, what happens at the wall, official source URL, and check date.
+- `compare_free_tiers`: Side-by-side comparison across a whole category (what is metered, reset cadence, whether a figure is published).
+- `check_free_tier_claim`: Fact-check a circulating free-quota claim against official vendor pages.
+- `check_commercial_use`: Five-state commercial-use verdict grounded in vendor Terms of Service.
+
+### Step 2: Direct HTTP or Offline Fallback (When No MCP Host Is Connected)
+
+If MCP tools are not attached in the current host, inspect `https://baipiaoji.com/limits.json` or query `https://baipiaoji.com/api/limits?slug=kimi` directly (read-only, no API key). Inside a local clone of `f-tiger/verified-ai-free-tiers`, read `limits.json` or run `node mcp-stdio.mjs` with zero network dependency.

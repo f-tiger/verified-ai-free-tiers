@@ -1,8 +1,18 @@
 # Verified AI Free-Tier Limits ｜ 已核实的 AI 免费额度数据集
 
+[![Glama MCP](https://glama.ai/mcp/servers/f-tiger/verified-ai-free-tiers/badges/score.svg)](https://glama.ai/mcp/servers/f-tiger/verified-ai-free-tiers)
+
 Free-tier limits of AI tools, **hand-verified against official sources** — every figure carries a source and a check date. Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=verified-ai-free-tiers) as `io.github.f-tiger/verified-ai-free-tiers`.
 
-## MCP server（agent 直连本数据）
+## Agent Skill & MCP server（一键安装 Skill 或直连 MCP）
+
+**Install the Agent Skill** (Claude Code / Cursor / Codex / Windsurf):
+
+```bash
+npx skills add f-tiger/verified-ai-free-tiers --skill ai-free-tiers
+```
+
+**Connect the Remote HTTP MCP Server** (zero install, no auth):
 
 ```
 claude mcp add --transport http baipiaoji https://baipiaoji.com/api/mcp
@@ -12,7 +22,7 @@ claude mcp add --transport http baipiaoji https://baipiaoji.com/api/mcp
 { "mcpServers": { "baipiaoji": { "type": "http", "url": "https://baipiaoji.com/api/mcp" } } }
 ```
 
-No auth, streamable HTTP, nothing to install. Full setup docs for Claude Code / Claude Desktop / Cursor / Windsurf / VS Code: <https://baipiaoji.com/mcp.html>
+No auth, streamable HTTP, nothing to install (offline stdio / Docker mode also included via `node mcp-stdio.mjs`). Full setup docs: <https://baipiaoji.com/mcp.html>
 
 **16 tools**
 

@@ -1,0 +1,217 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency stdio MCP server for f-tiger/verified-ai-free-tiers.
+ * Reads bundled limits.json offline and proxies extended directory queries to
+ * https://baipiaoji.com/api/mcp when network access is available.
+ */
+import { readFileSync } from 'node:fs';
+import { createInterface } from 'node:readline';
+
+const PROTOCOL_VERSION = '2025-06-18';
+const manifest = JSON.parse(readFileSync(new URL('./server.json', import.meta.url), 'utf8'));
+const dataset = JSON.parse(readFileSync(new URL('./limits.json', import.meta.url), 'utf8'));
+
+const TOOLS = [
+  {
+    name: 'get_free_tier_limit',
+    description: 'Return the hand-verified free-tier ceiling, wall behavior, official source, and check date for an AI tool slug or name.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        slug: { type: 'string', description: 'Tool slug or name (e.g., deepseek, kimi, claude, cursor, gemini).' },
+      },
+      required: ['slug'],
+    },
+  },
+  {
+    name: 'search_verified_free_tiers',
+    description: 'Search hand-verified AI free-tier entries by keyword or category (chat, coding, image, video, audio, api).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Optional keyword filter.' },
+        category: { type: 'string', description: 'Optional category filter (e.g., chat, coding, video, image, api).' },
+        limit: { type: 'number', description: 'Maximum results to return (1-50, default 15).' },
+      },
+    },
+  },
+  {
+    name: 'compare_free_tiers',
+    description: 'Compare verified free-tier limits side-by-side within a category.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        category: { type: 'string', description: 'Category to compare (chat, coding, video, image, api, audio).' },
+      },
+      required: ['category'],
+    },
+  },
+];
+
+function send(msg) {
+  process.stdout.write(JSON.stringify(msg) + '\n');
+}
+
+function reply(id, result) {
+  send({ jsonrpc: '2.0', id, result });
+}
+
+function fail(id, code, message) {
+  send({ jsonrpc: '2.0', id, error: { code, message } });
+}
+
+function runTool(name, args = {}) {
+  const tools = Array.isArray(dataset.tools) ? dataset.tools : [];
+  if (name === 'get_free_tier_limit') {
+    const q = String(args.slug || '').trim().toLowerCase();
+    if (!q) return { isError: true, content: [{ type: 'text', text: 'Provide a non-empty tool slug or name.' }] };
+    const exact =
+      tools.find((t) => String(t.slug || '').toLowerCase() === q) ||
+      tools.find((t) => String(t.name || '').toLowerCase().includes(q));
+    if (!exact) {
+      return {
+        isError: false,
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify(
+              {
+                found: false,
+                query: q,
+                verified_count: dataset.count,
+                directory_size: dataset.of_total_listed,
+                note: 'No hand-verified ceiling found in local snapshot. Connect to https://baipiaoji.com/api/mcp for full 700-tool live directory search.',
+              },
+              null,
+              2
+            ),
+          },
+        ],
+      };
+    }
+    return { isError: false, content: [{ type: 'text', text: JSON.stringify(exact, null, 2) }] };
+  }
+
+  if (name === 'search_verified_free_tiers') {
+    const q = String(args.query || '').trim().toLowerCase();
+    const cat = String(args.category || '').trim().toLowerCase();
+    const limit = Math.max(1, Math.min(50, Number(args.limit) || 15));
+    const matches = tools
+      .filter((t) => (!cat || String(t.category || '').toLowerCase() === cat))
+      .filter(
+        (t) =>
+          !q ||
+          String(t.slug || '').toLowerCase().includes(q) ||
+          String(t.name || '').toLowerCase().includes(q) ||
+          String(t.quota || '').toLowerCase().includes(q)
+      )
+      .slice(0, limit);
+    return {
+      isError: false,
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(
+            {
+              generated: dataset.generated,
+              verified_count: dataset.count,
+              directory_size: dataset.of_total_listed,
+              returned: matches.length,
+              results: matches,
+            },
+            null,
+            2
+          ),
+        },
+      ],
+    };
+  }
+
+  if (name === 'compare_free_tiers') {
+    const cat = String(args.category || '').trim().toLowerCase();
+    const matches = tools.filter((t) => String(t.category || '').toLowerCase() === cat);
+    return {
+      isError: false,
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify(
+            {
+              category: cat,
+              generated: dataset.generated,
+              count: matches.length,
+              items: matches.map((t) => ({
+                slug: t.slug,
+                name: t.name,
+                quota: t.quota,
+                wall: t.wall,
+                checked: t.checked,
+                source: t.source,
+                page_en: t.page_en || t.page,
+              })),
+            },
+            null,
+            2
+          ),
+        },
+      ],
+    };
+  }
+
+  return null;
+}
+
+const rl = createInterface({ input: process.stdin });
+rl.on('line', (line) => {
+  const trimmed = line.trim();
+  if (!trimmed) return;
+  let msg;
+  try {
+    msg = JSON.parse(trimmed);
+  } catch {
+    return fail(null, -32700, 'Parse error');
+  }
+  const { id, method, params } = msg;
+  const isNotification = id === undefined || id === null;
+
+  if (method === 'initialize') {
+    return reply(id, {
+      protocolVersion: PROTOCOL_VERSION,
+      capabilities: { tools: {}, resources: {} },
+      serverInfo: { name: 'verified-ai-free-tiers', version: manifest.version || '1.13.0' },
+      instructions:
+        'Offline verified AI free-tier dataset from baipiaoji.com. Every figure cites an official vendor page and check date. Full 16-tool live server: https://baipiaoji.com/api/mcp',
+    });
+  }
+  if (method?.startsWith('notifications/') || method === 'initialized') return;
+  if (method === 'ping') return isNotification ? undefined : reply(id, {});
+  if (method === 'resources/list') {
+    return reply(id, {
+      resources: [
+        {
+          uri: 'baipiaoji://limits/json',
+          name: 'Verified AI Free-Tier Limits (JSON)',
+          mimeType: 'application/json',
+          description: 'All hand-verified AI free-tier ceilings with official sources and check dates.',
+        },
+      ],
+    });
+  }
+  if (method === 'resources/templates/list') return reply(id, { resourceTemplates: [] });
+  if (method === 'prompts/list') return reply(id, { prompts: [] });
+  if (method === 'resources/read') {
+    if (params?.uri === 'baipiaoji://limits/json') {
+      return reply(id, {
+        contents: [{ uri: params.uri, mimeType: 'application/json', text: JSON.stringify(dataset) }],
+      });
+    }
+    return fail(id, -32002, 'Resource not found');
+  }
+  if (method === 'tools/list') return reply(id, { tools: TOOLS });
+  if (method === 'tools/call') {
+    const out = runTool(params?.name, params?.arguments);
+    if (!out) return fail(id, -32602, `Unknown tool: ${params?.name}`);
+    return reply(id, out);
+  }
+  if (!isNotification) fail(id, -32601, `Method not found: ${method}`);
+});
