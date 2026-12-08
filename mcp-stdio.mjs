@@ -11,6 +11,13 @@ const PROTOCOL_VERSION = '2025-06-18';
 const manifest = JSON.parse(readFileSync(new URL('./server.json', import.meta.url), 'utf8'));
 const dataset = JSON.parse(readFileSync(new URL('./limits.json', import.meta.url), 'utf8'));
 
+const READONLY_ANNOTATIONS = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+
 const TOOLS = [
   {
     name: 'get_free_tier_limit',
@@ -21,6 +28,11 @@ const TOOLS = [
         slug: { type: 'string', description: 'Tool slug or name (e.g., deepseek, kimi, claude, cursor, gemini).' },
       },
       required: ['slug'],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: 'Get Verified AI Free-Tier Limit',
+      ...READONLY_ANNOTATIONS,
     },
   },
   {
@@ -33,6 +45,11 @@ const TOOLS = [
         category: { type: 'string', description: 'Optional category filter (e.g., chat, coding, video, image, api).' },
         limit: { type: 'number', description: 'Maximum results to return (1-50, default 15).' },
       },
+      additionalProperties: false,
+    },
+    annotations: {
+      title: 'Search Verified AI Free Tiers',
+      ...READONLY_ANNOTATIONS,
     },
   },
   {
@@ -44,6 +61,11 @@ const TOOLS = [
         category: { type: 'string', description: 'Category to compare (chat, coding, video, image, api, audio).' },
       },
       required: ['category'],
+      additionalProperties: false,
+    },
+    annotations: {
+      title: 'Compare Category Free Tiers',
+      ...READONLY_ANNOTATIONS,
     },
   },
 ];
@@ -184,7 +206,8 @@ rl.on('line', (line) => {
     });
   }
   if (method?.startsWith('notifications/') || method === 'initialized') return;
-  if (method === 'ping') return isNotification ? undefined : reply(id, {});
+  if (method === 'ping' || method === 'logging/setLevel') return isNotification ? undefined : reply(id, {});
+  if (method === 'completion/complete') return reply(id, { completion: { values: [], total: 0, hasMore: false } });
   if (method === 'resources/list') {
     return reply(id, {
       resources: [
