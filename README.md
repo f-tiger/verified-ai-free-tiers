@@ -81,7 +81,7 @@ Figures that cannot be traced to an official page are deliberately absent — 13
 - 📊 Embeddable daily-quota widget: `<iframe src="https://baipiaoji.com/en/widget/daily.html" width="100%" height="320" style="border:0"></iframe>`
 - 🧭 **Interactive comparison boards (EN):** [AI Coding Free-Tier Board](https://baipiaoji.com/en/coding-quota-board.html) · [LLM API Quota Calculator](https://baipiaoji.com/en/llm-api-calculator.html) · [AI Video Quota & Licence Planner](https://baipiaoji.com/en/video-quota-planner.html)
 - 🏷️ **For AI tool & MCP maintainers (README badge + submission):**
-  - Embed a live badge in your GitHub README: `[![Verified Free Tier on BaiPiaoJi](https://baipiaoji.com/biz/badge/verified)](https://baipiaoji.com/en/)`
+  - Embed a live badge in your GitHub README: `[![Verified Free Tier on BaiPiaoJi](https://baipiaoji.com/assets/featured-badge.svg)](https://baipiaoji.com/en/)`
   - Submit or update your free tier: [https://baipiaoji.com/en/submit](https://baipiaoji.com/en/submit) (free Google-authenticated editorial review, or optional `$29` Fast-Track instant `dofollow` listing via Creem)
 - 🔗 **Related open-source & edge readiness tools:** [SiteReady AI (`llms.txt` v2.1, WCAG 2.2 BFSG & EU Battery DPP Checker)](https://siteready.agiscorecard.com/ai-agent-readiness-checker) · [SourceRadar (2026 US Tariff & 1688 Sourcing Margin Pack)](https://source.agiscorecard.com/sourcing-margins)
 
