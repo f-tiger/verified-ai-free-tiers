@@ -79,6 +79,7 @@ Figures that cannot be traced to an official page are deliberately absent — 13
 - 🧾 Myth checks（流言核查，含哪些流传数字查无出处）: https://baipiaoji.com/en/myths.json ｜ https://baipiaoji.com/myths.html
 - 📚 Whole dataset in one file: https://baipiaoji.com/llms-full.txt
 - 📊 Embeddable daily-quota widget: `<iframe src="https://baipiaoji.com/en/widget/daily.html" width="100%" height="320" style="border:0"></iframe>`
+- 🧭 **Interactive comparison boards (EN):** [AI Coding Free-Tier Board](https://baipiaoji.com/en/coding-quota-board.html) · [LLM API Quota Calculator](https://baipiaoji.com/en/llm-api-calculator.html) · [AI Video Quota & Licence Planner](https://baipiaoji.com/en/video-quota-planner.html)
 - 🏷️ **For AI tool & MCP maintainers (README badge + submission):**
   - Embed a live badge in your GitHub README: `[![Verified Free Tier on BaiPiaoJi](https://baipiaoji.com/biz/badge/verified)](https://baipiaoji.com/en/)`
   - Submit or update your free tier: [https://baipiaoji.com/en/submit](https://baipiaoji.com/en/submit) (free Google-authenticated editorial review, or optional `$29` Fast-Track instant `dofollow` listing via Creem)
