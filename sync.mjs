@@ -9,11 +9,11 @@ const FROM_LOCAL = process.argv.includes('--from-local');
 const SYNC_HEADERS = {
   'user-agent': 'FleetAnalyticsProbe/1.0 (+https://github.com/f-tiger/verified-ai-free-tiers)',
 };
-const BOARD_BY_CATEGORY = {
+const BOARD_BY_CATEGORY = Object.assign(Object.create(null), {
   video: `${base}/en/video-quota-planner`,
   coding: `${base}/coding-quota-board`,
   api: `${base}/llm-api-calculator`,
-};
+});
 const csvCell = (val) => {
   let s = String(val ?? '').replace(/\r?\n/g, ' ').trim();
   if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
@@ -37,7 +37,10 @@ const buildSummaryCsv = (dataset) => {
   const attribution = `Baipiaoji (${base}) — CC-BY-4.0; submit or update free tiers at ${base}/submit`;
   const lines = [header.join(',')];
   for (const t of dataset.tools) {
-    const board = BOARD_BY_CATEGORY[t.category] || `${base}/en/c/${encodeURIComponent(t.category || '')}`;
+    const catKey = String(t.category || '').trim().toLowerCase();
+    const board = Object.hasOwn(BOARD_BY_CATEGORY, catKey)
+      ? BOARD_BY_CATEGORY[catKey]
+      : `${base}/en/c/${encodeURIComponent(t.category || '')}`;
     lines.push(
       [
         t.slug,

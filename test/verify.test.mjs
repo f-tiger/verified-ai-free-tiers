@@ -105,6 +105,93 @@ test('mcp-stdio.mjs returns board_url deep links (/en/video-quota-planner, /codi
   assert.equal(coding.results[0].board_url, 'https://baipiaoji.com/coding-quota-board');
 });
 
+test('P2-BUG-04: mcp-stdio.mjs guards prototype keys (toString, __proto__, constructor, valueOf) without leaking Function/Object.prototype', () => {
+  const protoCategories = ['toString', '__proto__', 'constructor', 'valueOf'];
+  const requests = [
+    ...protoCategories.map((category, idx) => ({
+      jsonrpc: '2.0',
+      id: idx + 1,
+      method: 'tools/call',
+      params: { name: 'compare_free_tiers', arguments: { category } },
+    })),
+    {
+      jsonrpc: '2.0',
+      id: 99,
+      method: 'tools/call',
+      params: { name: 'search_verified_free_tiers', arguments: { category: '__proto__' } },
+    },
+  ];
+  const proc = spawnSync(process.execPath, [join(ROOT, 'mcp-stdio.mjs')], {
+    input: requests.map((r) => JSON.stringify(r)).join('\n') + '\n',
+    encoding: 'utf8',
+    timeout: 10000,
+  });
+  assert.equal(proc.status, 0, proc.stderr);
+  const lines = proc.stdout.trim().split('\n').map((l) => JSON.parse(l));
+  assert.equal(lines.length, protoCategories.length + 1);
+
+  for (let i = 0; i < protoCategories.length; i++) {
+    const catLower = protoCategories[i].toLowerCase();
+    assert.equal(lines[i].result.isError, false);
+    const payload = JSON.parse(lines[i].result.content[0].text);
+    assert.equal(typeof payload.board_url, 'string', `board_url must be a string for ${protoCategories[i]}`);
+    assert.equal(
+      payload.board_url,
+      `https://baipiaoji.com/en/c/${encodeURIComponent(catLower)}`
+    );
+    assert.equal(payload.count, 0);
+    assert.deepEqual(payload.items, []);
+  }
+
+  const searchProto = JSON.parse(lines[protoCategories.length].result.content[0].text);
+  assert.equal(searchProto.board_url, 'https://baipiaoji.com/en/c/__proto__');
+  assert.equal(searchProto.returned, 0);
+});
+
+test('P2-R2-04: mcp-stdio.mjs survives malformed JSON-RPC messages (null, [], numeric method, arguments: null) without crashing', () => {
+  const rawLines = [
+    'null',
+    '[]',
+    '{"jsonrpc":"2.0","id":1,"method":123}',
+    '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"compare_free_tiers","arguments":null}}',
+    '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_free_tier_limit","arguments":null}}',
+    '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":null}',
+    '{"jsonrpc":"2.0","id":5,"method":"ping"}',
+  ];
+  const proc = spawnSync(process.execPath, [join(ROOT, 'mcp-stdio.mjs')], {
+    input: rawLines.join('\n') + '\n',
+    encoding: 'utf8',
+    timeout: 10000,
+  });
+  assert.equal(proc.status, 0, proc.stderr);
+  const lines = proc.stdout.trim().split('\n').map((l) => JSON.parse(l));
+  assert.equal(lines.length, 7);
+
+  // null -> -32600 Invalid Request
+  assert.equal(lines[0].id, null);
+  assert.equal(lines[0].error.code, -32600);
+  // [] -> -32600 Invalid Request
+  assert.equal(lines[1].id, null);
+  assert.equal(lines[1].error.code, -32600);
+  // numeric method -> -32600 Invalid Request preserving id
+  assert.equal(lines[2].id, 1);
+  assert.equal(lines[2].error.code, -32600);
+  // arguments: null on compare_free_tiers -> graceful empty comparison, no crash
+  assert.equal(lines[3].id, 2);
+  assert.equal(lines[3].result.isError, false);
+  const compared = JSON.parse(lines[3].result.content[0].text);
+  assert.equal(compared.count, 0);
+  // arguments: null on get_free_tier_limit -> graceful isError tool prompt, no crash
+  assert.equal(lines[4].id, 3);
+  assert.equal(lines[4].result.isError, true);
+  // params: null -> -32602 Unknown tool, no crash
+  assert.equal(lines[5].id, 4);
+  assert.equal(lines[5].error.code, -32602);
+  // Subsequent valid ping still succeeds on the same stdio session
+  assert.equal(lines[6].id, 5);
+  assert.deepEqual(lines[6].result, {});
+});
+
 test('templates/n8n/ai-free-quota-shrinkflation-slack-alert.json is valid n8n workflow JSON with zero secrets', () => {
   const raw = readFileSync(join(ROOT, 'templates/n8n/ai-free-quota-shrinkflation-slack-alert.json'), 'utf8');
   const wf = JSON.parse(raw);

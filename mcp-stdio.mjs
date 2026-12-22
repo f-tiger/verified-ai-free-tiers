@@ -11,15 +11,15 @@ const PROTOCOL_VERSION = '2025-06-18';
 const manifest = JSON.parse(readFileSync(new URL('./server.json', import.meta.url), 'utf8'));
 const dataset = JSON.parse(readFileSync(new URL('./limits.json', import.meta.url), 'utf8'));
 
-const BOARD_URL_BY_CATEGORY = {
+const BOARD_URL_BY_CATEGORY = Object.assign(Object.create(null), {
   video: 'https://baipiaoji.com/en/video-quota-planner',
   coding: 'https://baipiaoji.com/coding-quota-board',
   api: 'https://baipiaoji.com/llm-api-calculator',
-};
+});
 
 function boardUrlForCategory(category) {
   const key = String(category || '').trim().toLowerCase();
-  if (BOARD_URL_BY_CATEGORY[key]) return BOARD_URL_BY_CATEGORY[key];
+  if (Object.hasOwn(BOARD_URL_BY_CATEGORY, key)) return BOARD_URL_BY_CATEGORY[key];
   return key ? `https://baipiaoji.com/en/c/${encodeURIComponent(key)}` : 'https://baipiaoji.com/en/';
 }
 
@@ -95,9 +95,10 @@ function fail(id, code, message) {
 }
 
 function runTool(name, args = {}) {
+  const safeArgs = args && typeof args === 'object' && !Array.isArray(args) ? args : {};
   const tools = Array.isArray(dataset.tools) ? dataset.tools : [];
   if (name === 'get_free_tier_limit') {
-    const q = String(args.slug || '').trim().toLowerCase();
+    const q = String(safeArgs.slug || '').trim().toLowerCase();
     if (!q) return { isError: true, content: [{ type: 'text', text: 'Provide a non-empty tool slug or name.' }] };
     const exact =
       tools.find((t) => String(t.slug || '').toLowerCase() === q) ||
@@ -135,9 +136,9 @@ function runTool(name, args = {}) {
   }
 
   if (name === 'search_verified_free_tiers') {
-    const q = String(args.query || '').trim().toLowerCase();
-    const cat = String(args.category || '').trim().toLowerCase();
-    const limit = Math.max(1, Math.min(50, Number(args.limit) || 15));
+    const q = String(safeArgs.query || '').trim().toLowerCase();
+    const cat = String(safeArgs.category || '').trim().toLowerCase();
+    const limit = Math.max(1, Math.min(50, Number(safeArgs.limit) || 15));
     const matches = tools
       .filter((t) => (!cat || String(t.category || '').toLowerCase() === cat))
       .filter(
@@ -172,7 +173,7 @@ function runTool(name, args = {}) {
   }
 
   if (name === 'compare_free_tiers') {
-    const cat = String(args.category || '').trim().toLowerCase();
+    const cat = String(safeArgs.category || '').trim().toLowerCase();
     const matches = tools.filter((t) => String(t.category || '').toLowerCase() === cat);
     const boardUrl = boardUrlForCategory(cat);
     return {
@@ -208,18 +209,17 @@ function runTool(name, args = {}) {
   return null;
 }
 
-const rl = createInterface({ input: process.stdin });
-rl.on('line', (line) => {
-  const trimmed = line.trim();
-  if (!trimmed) return;
-  let msg;
-  try {
-    msg = JSON.parse(trimmed);
-  } catch {
-    return fail(null, -32700, 'Parse error');
+function handleMessage(msg) {
+  if (!msg || typeof msg !== 'object' || Array.isArray(msg)) {
+    return fail(null, -32600, 'Invalid Request');
   }
   const { id, method, params } = msg;
+  const responseId = typeof id === 'string' || typeof id === 'number' ? id : null;
+  if (typeof method !== 'string' || !method) {
+    return fail(responseId, -32600, 'Invalid Request');
+  }
   const isNotification = id === undefined || id === null;
+  const safeParams = params && typeof params === 'object' && !Array.isArray(params) ? params : {};
 
   if (method === 'initialize') {
     return reply(id, {
@@ -230,7 +230,7 @@ rl.on('line', (line) => {
         'Offline verified AI free-tier dataset from baipiaoji.com. Every figure cites an official vendor page and check date. Full 16-tool live server: https://baipiaoji.com/api/mcp',
     });
   }
-  if (method?.startsWith('notifications/') || method === 'initialized') return;
+  if (method.startsWith('notifications/') || method === 'initialized') return;
   if (method === 'ping' || method === 'logging/setLevel') return isNotification ? undefined : reply(id, {});
   if (method === 'completion/complete') return reply(id, { completion: { values: [], total: 0, hasMore: false } });
   if (method === 'resources/list') {
@@ -248,18 +248,43 @@ rl.on('line', (line) => {
   if (method === 'resources/templates/list') return reply(id, { resourceTemplates: [] });
   if (method === 'prompts/list') return reply(id, { prompts: [] });
   if (method === 'resources/read') {
-    if (params?.uri === 'baipiaoji://limits/json') {
+    if (safeParams.uri === 'baipiaoji://limits/json') {
       return reply(id, {
-        contents: [{ uri: params.uri, mimeType: 'application/json', text: JSON.stringify(dataset) }],
+        contents: [{ uri: safeParams.uri, mimeType: 'application/json', text: JSON.stringify(dataset) }],
       });
     }
     return fail(id, -32002, 'Resource not found');
   }
   if (method === 'tools/list') return reply(id, { tools: TOOLS });
   if (method === 'tools/call') {
-    const out = runTool(params?.name, params?.arguments);
-    if (!out) return fail(id, -32602, `Unknown tool: ${params?.name}`);
+    const safeArgs =
+      safeParams.arguments && typeof safeParams.arguments === 'object' && !Array.isArray(safeParams.arguments)
+        ? safeParams.arguments
+        : {};
+    const out = runTool(safeParams.name, safeArgs);
+    if (!out) return fail(id, -32602, `Unknown tool: ${safeParams.name}`);
     return reply(id, out);
   }
   if (!isNotification) fail(id, -32601, `Method not found: ${method}`);
+}
+
+const rl = createInterface({ input: process.stdin });
+rl.on('line', (line) => {
+  const trimmed = line.trim();
+  if (!trimmed) return;
+  let msg;
+  try {
+    msg = JSON.parse(trimmed);
+  } catch {
+    return fail(null, -32700, 'Parse error');
+  }
+  try {
+    handleMessage(msg);
+  } catch (err) {
+    const errId =
+      msg && typeof msg === 'object' && !Array.isArray(msg) && (typeof msg.id === 'string' || typeof msg.id === 'number')
+        ? msg.id
+        : null;
+    fail(errId, -32603, err instanceof Error ? err.message : 'Internal error');
+  }
 });
