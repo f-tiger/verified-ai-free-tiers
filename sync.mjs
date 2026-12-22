@@ -10,9 +10,16 @@ const SYNC_HEADERS = {
   'user-agent': 'FleetAnalyticsProbe/1.0 (+https://github.com/f-tiger/verified-ai-free-tiers)',
 };
 const BOARD_BY_CATEGORY = Object.assign(Object.create(null), {
+  api: `${base}/en/llm-api-calculator`,
   video: `${base}/en/video-quota-planner`,
-  coding: `${base}/coding-quota-board`,
-  api: `${base}/llm-api-calculator`,
+  coding: `${base}/en/coding-quota-board`,
+  chat: `${base}/en/chat-limits-board`,
+  image: `${base}/en/image-quota-board`,
+  audio: `${base}/en/audio-quota-board`,
+  design: `${base}/en/design-quota-board`,
+  office: `${base}/en/office-quota-board`,
+  writing: `${base}/en/writing-quota-board`,
+  search: `${base}/en/search-quota-board`,
 });
 const csvCell = (val) => {
   let s = String(val ?? '').replace(/\r?\n/g, ' ').trim();

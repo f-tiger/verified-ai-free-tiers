@@ -33,9 +33,11 @@ node sync.mjs --from-local
 ## Interactive Comparison Boards & Submission Fast-Track
 
 - **AI Video Quota & Licence Planner:** https://baipiaoji.com/en/video-quota-planner
-- **AI Coding Free-Tier Board:** https://baipiaoji.com/coding-quota-board
-- **LLM API Quota Calculator:** https://baipiaoji.com/llm-api-calculator
-- **Submit or Update a Free Tier (Reciprocal SVG Badge Fast-Track):** https://baipiaoji.com/submit — AI tool & MCP maintainers can embed the self-hosted SVG badge (`https://baipiaoji.com/assets/featured-badge.svg`) and trigger live verification (`/api/verify-badge`) for **$0 7-day priority editorial review** (standard directory links carry `rel="noopener nofollow"`), or choose the optional `$29` no-backlink Creem fast-track (24–48h priority editorial verification + featured placement with `rel="sponsored"` per Google link-spam policy; 100% refund if eligibility fails).
+- **AI Coding Free-Tier Board:** https://baipiaoji.com/en/coding-quota-board
+- **LLM API Quota Calculator:** https://baipiaoji.com/en/llm-api-calculator
+- **AI Search Quota Transparency Board:** https://baipiaoji.com/en/search-quota-board
+- **AI Free-Tier Shrinkflation Leaderboard:** https://baipiaoji.com/leaderboard/shrinkflation
+- **Submit or Update a Free Tier (Reciprocal SVG Badge Fast-Track):** https://baipiaoji.com/submit — AI tool & MCP maintainers can embed the self-hosted HTML SVG badge (`https://baipiaoji.com/assets/featured-badge.svg`) on their own homepage/footer and trigger live verification (`/api/verify-badge`) for **$0 7-day priority editorial review** (note: GitHub README links add `rel="nofollow"`, so HTML on your own domain is required for verification; standard directory links carry `rel="noopener nofollow"`), or choose the optional `$29` no-backlink Creem fast-track (24–48h priority editorial verification + featured placement with `rel="sponsored"` per Google link-spam policy; 100% refund if eligibility fails).
 
 ## License & Attribution
 
