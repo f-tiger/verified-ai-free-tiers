@@ -1,6 +1,10 @@
 # Verified AI Free-Tier Limits ｜ 已核实的 AI 免费额度数据集
 
 [![Glama MCP](https://glama.ai/mcp/servers/f-tiger/verified-ai-free-tiers/badges/score.svg)](https://glama.ai/mcp/servers/f-tiger/verified-ai-free-tiers)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.f--tiger%2Fverified--ai--free--tiers%401.13.0-0f766e)](https://registry.modelcontextprotocol.io/v0/servers?search=verified-ai-free-tiers)
+[![CC-BY-4.0 CSV Dataset](https://img.shields.io/badge/Dataset-CC--BY--4.0%20CSV%20%28131%20Verified%29-2563eb)](./datasets/free-ai-tiers-latest.csv)
+[![AI Video Quota Planner](https://img.shields.io/badge/AI%20Video%20Quota%20Planner-baipiaoji.com-7c3aed)](https://baipiaoji.com/en/video-quota-planner)
+[![Verified Free Tier Badge](https://baipiaoji.com/assets/featured-badge.svg)](https://baipiaoji.com/submit)
 
 Free-tier limits of AI tools, **hand-verified against official sources** — every figure carries a source and a check date. Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=verified-ai-free-tiers) as `io.github.f-tiger/verified-ai-free-tiers`.
 
@@ -85,6 +89,10 @@ Figures that cannot be traced to an official page are deliberately absent — 13
   - Embed a live self-hosted SVG badge in your homepage footer or GitHub README: `[![Verified Free Tier on BaiPiaoJi](https://baipiaoji.com/assets/featured-badge.svg)](https://baipiaoji.com)`
   - Submit or update your free tier: https://baipiaoji.com/submit — **$0 reciprocal badge fast-track** (embed the badge and verify live via `/api/verify-badge` for 7-day priority editorial review; standard directory links carry `rel="noopener nofollow"`), or optional `$29` no-backlink Creem fast-track (24–48h priority editorial verification + featured placement with `rel="sponsored"` per Google link-spam policy; 100% refund if eligibility fails).
 - 🔗 **Related open-source & edge readiness tools:** [SiteReady AI (`llms.txt` v2.1, WCAG 2.2 BFSG & EU Battery DPP Checker)](https://siteready.agiscorecard.com/ai-agent-readiness-checker) · [SourceRadar (2026 US Tariff & 1688 Sourcing Margin Pack)](https://source.agiscorecard.com/sourcing-margins)
+
+## Automated Shrinkflation Alerts (`n8n`)
+
+Import [`templates/n8n/ai-free-quota-shrinkflation-slack-alert.json`](./templates/n8n/ai-free-quota-shrinkflation-slack-alert.json) into `n8n` and set `SLACK_WEBHOOK_URL` to poll [`https://baipiaoji.com/api/changes`](https://baipiaoji.com/api/changes) daily for silent AI free-tier cuts, quota resets, and commercial-use policy changes — automatically linking affected tools, the [AI Video Quota & Licence Planner](https://baipiaoji.com/en/video-quota-planner), and the latest CC-BY-4.0 CSV snapshot.
 
 ## Verified limits (EN)
 

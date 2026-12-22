@@ -8,7 +8,8 @@
   },
   "scripts": {
     "start": "node mcp-stdio.mjs",
-    "sync": "node sync.mjs"
+    "sync": "node sync.mjs",
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=18"

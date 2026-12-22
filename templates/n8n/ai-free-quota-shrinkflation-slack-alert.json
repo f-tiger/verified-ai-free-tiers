@@ -1,0 +1,180 @@
+{
+  "name": "BaiPiaoJi — Daily AI Free-Tier Shrinkflation Slack Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "triggerAtHour": 9,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "bpj-daily-schedule",
+      "name": "Daily Schedule (09:00 UTC)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://baipiaoji.com/api/changes?since={{$now.minus({days: 1}).toFormat('yyyy-MM-dd')}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "bpj-fetch-changes",
+      "name": "Poll Verified Quota Changes (/api/changes)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "bpj-cond-ok",
+              "leftValue": "={{$json.ok}}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "bpj-cond-count",
+              "leftValue": "={{Number($json.count || 0)}}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "bpj-if-has-changes",
+      "name": "Any Verified Changes?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json || {};\nconst items = Array.isArray(payload.changes) ? payload.changes : [];\nconst lines = items.slice(0, 15).map((item) => {\n  const fields = Array.isArray(item.fields_changed) ? item.fields_changed.join(', ') : 'quota';\n  const summary = String(item.current_quota || '').replace(/\\s+/g, ' ').slice(0, 180);\n  return `• *${item.name || item.slug}* (${item.kind || 'changed'}: ${fields}, checked ${item.checked || item.date || 'today'}) — ${summary} | ${item.page || 'https://baipiaoji.com/changes.html'}`;\n});\n\nconst text = [\n  `:rotating_light: *AI Free-Tier Shrinkflation & Quota Alert* (${payload.count} verified changes since ${payload.since || 'yesterday'})`,\n  ...lines,\n  '',\n  'Interactive Video Quota Planner: https://baipiaoji.com/en/video-quota-planner',\n  'CC-BY-4.0 CSV Snapshot: https://raw.githubusercontent.com/f-tiger/verified-ai-free-tiers/main/datasets/free-ai-tiers-latest.csv',\n  'Full Changelog: https://baipiaoji.com/en/changes.html'\n].join('\\n');\n\nreturn [{ json: { count: payload.count, since: payload.since, text } }];"
+      },
+      "id": "bpj-format-slack",
+      "name": "Format Slack Shrinkflation Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.SLACK_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "bpj-post-slack",
+      "name": "Send Slack Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1240,
+        280
+      ]
+    }
+  ],
+  "connections": {
+    "Daily Schedule (09:00 UTC)": {
+      "main": [
+        [
+          {
+            "node": "Poll Verified Quota Changes (/api/changes)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Verified Quota Changes (/api/changes)": {
+      "main": [
+        [
+          {
+            "node": "Any Verified Changes?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any Verified Changes?": {
+      "main": [
+        [
+          {
+            "node": "Format Slack Shrinkflation Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Slack Shrinkflation Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Slack Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "source": "https://github.com/f-tiger/verified-ai-free-tiers",
+    "license": "CC-BY-4.0"
+  }
+}

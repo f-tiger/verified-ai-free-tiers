@@ -11,6 +11,18 @@ const PROTOCOL_VERSION = '2025-06-18';
 const manifest = JSON.parse(readFileSync(new URL('./server.json', import.meta.url), 'utf8'));
 const dataset = JSON.parse(readFileSync(new URL('./limits.json', import.meta.url), 'utf8'));
 
+const BOARD_URL_BY_CATEGORY = {
+  video: 'https://baipiaoji.com/en/video-quota-planner',
+  coding: 'https://baipiaoji.com/coding-quota-board',
+  api: 'https://baipiaoji.com/llm-api-calculator',
+};
+
+function boardUrlForCategory(category) {
+  const key = String(category || '').trim().toLowerCase();
+  if (BOARD_URL_BY_CATEGORY[key]) return BOARD_URL_BY_CATEGORY[key];
+  return key ? `https://baipiaoji.com/en/c/${encodeURIComponent(key)}` : 'https://baipiaoji.com/en/';
+}
+
 const READONLY_ANNOTATIONS = {
   readOnlyHint: true,
   destructiveHint: false,
@@ -111,7 +123,15 @@ function runTool(name, args = {}) {
         ],
       };
     }
-    return { isError: false, content: [{ type: 'text', text: JSON.stringify(exact, null, 2) }] };
+    return {
+      isError: false,
+      content: [
+        {
+          type: 'text',
+          text: JSON.stringify({ ...exact, board_url: boardUrlForCategory(exact.category) }, null, 2),
+        },
+      ],
+    };
   }
 
   if (name === 'search_verified_free_tiers') {
@@ -127,7 +147,8 @@ function runTool(name, args = {}) {
           String(t.name || '').toLowerCase().includes(q) ||
           String(t.quota || '').toLowerCase().includes(q)
       )
-      .slice(0, limit);
+      .slice(0, limit)
+      .map((t) => ({ ...t, board_url: boardUrlForCategory(t.category) }));
     return {
       isError: false,
       content: [
@@ -139,6 +160,7 @@ function runTool(name, args = {}) {
               verified_count: dataset.count,
               directory_size: dataset.of_total_listed,
               returned: matches.length,
+              ...(cat ? { board_url: boardUrlForCategory(cat) } : {}),
               results: matches,
             },
             null,
@@ -152,6 +174,7 @@ function runTool(name, args = {}) {
   if (name === 'compare_free_tiers') {
     const cat = String(args.category || '').trim().toLowerCase();
     const matches = tools.filter((t) => String(t.category || '').toLowerCase() === cat);
+    const boardUrl = boardUrlForCategory(cat);
     return {
       isError: false,
       content: [
@@ -160,6 +183,7 @@ function runTool(name, args = {}) {
           text: JSON.stringify(
             {
               category: cat,
+              board_url: boardUrl,
               generated: dataset.generated,
               count: matches.length,
               items: matches.map((t) => ({
@@ -170,6 +194,7 @@ function runTool(name, args = {}) {
                 checked: t.checked,
                 source: t.source,
                 page_en: t.page_en || t.page,
+                board_url: boardUrl,
               })),
             },
             null,

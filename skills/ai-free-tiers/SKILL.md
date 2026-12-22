@@ -33,6 +33,11 @@ Key MCP tools to call:
 - `check_free_tier_claim`: Fact-check a circulating free-quota claim against official vendor pages.
 - `check_commercial_use`: Five-state commercial-use verdict grounded in vendor Terms of Service.
 
-### Step 2: Direct HTTP or Offline Fallback (When No MCP Host Is Connected)
+### Step 2: Direct HTTP, CC-BY-4.0 CSV, Interactive Boards & Automated Alerts
 
-If MCP tools are not attached in the current host, inspect `https://baipiaoji.com/limits.json` or query `https://baipiaoji.com/api/limits?slug=kimi` directly (read-only, no API key). Inside a local clone of `f-tiger/verified-ai-free-tiers`, read `limits.json` or run `node mcp-stdio.mjs` with zero network dependency.
+- **Direct HTTP (no API key)**: Inspect `https://baipiaoji.com/limits.json`, query `https://baipiaoji.com/api/limits?slug=kimi`, or poll daily quota shrinkflation changes via `https://baipiaoji.com/api/changes?since=YYYY-MM-DD`.
+- **Interactive Comparison Boards**:
+  - AI Video Quota & Licence Planner: `https://baipiaoji.com/en/video-quota-planner`
+  - AI Coding Free-Tier Board: `https://baipiaoji.com/coding-quota-board`
+  - LLM API Quota Calculator: `https://baipiaoji.com/llm-api-calculator`
+- **Local Offline Snapshot & Automation**: Inside a clone of `f-tiger/verified-ai-free-tiers`, inspect `limits.json` or `datasets/free-ai-tiers-latest.csv` (CC-BY-4.0), run `node mcp-stdio.mjs` with zero network dependency, or import `templates/n8n/ai-free-quota-shrinkflation-slack-alert.json` into `n8n` for Slack alerts on silent vendor quota cuts.

@@ -35,7 +35,7 @@ node sync.mjs --from-local
 - **AI Video Quota & Licence Planner:** https://baipiaoji.com/en/video-quota-planner
 - **AI Coding Free-Tier Board:** https://baipiaoji.com/coding-quota-board
 - **LLM API Quota Calculator:** https://baipiaoji.com/llm-api-calculator
-- **Submit or Update a Free Tier (Reciprocal SVG Badge Fast-Track):** https://baipiaoji.com/submit — AI tool & MCP maintainers can embed the self-hosted SVG badge (`https://baipiaoji.com/assets/featured-badge.svg`) without `rel="nofollow"` and trigger live verification (`/api/verify-badge`) for 7-day priority review and a permanent `dofollow` link (`$0`), or choose the optional `$29` no-backlink instant auto-publish tier via Creem.
+- **Submit or Update a Free Tier (Reciprocal SVG Badge Fast-Track):** https://baipiaoji.com/submit — AI tool & MCP maintainers can embed the self-hosted SVG badge (`https://baipiaoji.com/assets/featured-badge.svg`) and trigger live verification (`/api/verify-badge`) for **$0 7-day priority editorial review** (standard directory links carry `rel="noopener nofollow"`), or choose the optional `$29` no-backlink Creem fast-track (24–48h priority editorial verification + featured placement with `rel="sponsored"` per Google link-spam policy; 100% refund if eligibility fails).
 
 ## License & Attribution
 
