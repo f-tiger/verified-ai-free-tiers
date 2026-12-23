@@ -132,6 +132,12 @@ readme = swap(
   () => `<!--csv-meta-->${data.tools.length} verified rows · snapshot ${data.generated || datasetMonth}<!--/csv-meta-->`,
   'csv meta'
 );
+readme = swap(
+  readme,
+  /Dataset-CC--BY--4\.0%20CSV%20%28\d+%20Verified%29/,
+  () => `Dataset-CC--BY--4.0%20CSV%20%28${data.tools.length}%20Verified%29`,
+  'csv badge count'
+);
 
 // 3. MCP surface: tool / resource counts from the live discovery file; missing tool rows are
 //    reported, never invented (each row's wording is written by hand).
