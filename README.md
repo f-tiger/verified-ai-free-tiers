@@ -2,7 +2,7 @@
 
 [![Glama MCP](https://glama.ai/mcp/servers/f-tiger/verified-ai-free-tiers/badges/score.svg)](https://glama.ai/mcp/servers/f-tiger/verified-ai-free-tiers)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.f--tiger%2Fverified--ai--free--tiers%401.13.0-0f766e)](https://registry.modelcontextprotocol.io/v0/servers?search=verified-ai-free-tiers)
-[![CC-BY-4.0 CSV Dataset](https://img.shields.io/badge/Dataset-CC--BY--4.0%20CSV%20%28131%20Verified%29-2563eb)](./datasets/free-ai-tiers-latest.csv)
+[![CC-BY-4.0 CSV Dataset](https://img.shields.io/badge/Dataset-CC--BY--4.0%20CSV%20%28134%20Verified%29-2563eb)](./datasets/free-ai-tiers-latest.csv)
 [![AI Video Quota Planner](https://img.shields.io/badge/AI%20Video%20Quota%20Planner-baipiaoji.com-7c3aed)](https://baipiaoji.com/en/video-quota-planner)
 [![Verified Free Tier Badge](https://baipiaoji.com/assets/featured-badge.svg)](https://baipiaoji.com/submit)
 
@@ -32,7 +32,7 @@ No auth, streamable HTTP, nothing to install (offline stdio / Docker mode also i
 
 | Tool | What it answers |
 |---|---|
-| `search_ai_tools` | Search the tool directory (700 tools today; every result reports `directory_size`): category / fully-free / works-in-China / capability tag / keyword |
+| `search_ai_tools` | Search the tool directory (703 tools today; every result reports `directory_size`): category / fully-free / works-in-China / capability tag / keyword |
 | `get_free_tier_limit` | The verified ceiling, what happens at the wall, official source, check date |
 | `compare_free_tiers` | Compare a whole category side by side (chat / coding / video / image / api) — what is metered, when it resets, whether a figure is published at all |
 | `check_free_tier_claim` | Fact-check a circulating claim against official sources — many popular figures have none |
@@ -75,11 +75,11 @@ Most "best free AI tools" lists repeat figures nobody can trace. This dataset do
 
 多数「免费 AI 工具榜单」转述的数字查不到出处。这份数据集反过来做：**只有官方页面写明的数字才发布**，并带上核实日期；官方没公布的如实标注「未公布」，而不是填一个猜的数——比如对话助手这一类，10 家里只有 1 家真的公布了条数。
 
-Figures that cannot be traced to an official page are deliberately absent — 131 of the 700 listed tools have a verified ceiling.
-查不到官方来源的数字一律缺席：目前 700 个工具中 131 条已核实。
+Figures that cannot be traced to an official page are deliberately absent — 134 of the 703 listed tools have a verified ceiling.
+查不到官方来源的数字一律缺席：目前 703 个工具中 134 条已核实。
 
 - 📄 In this repo: [limits.json](./limits.json) ｜ [limits.md](./limits.md) — synced daily from [baipiaoji.com](https://baipiaoji.com/en/)（每日自动同步）
-- 📊 **Machine-readable CSV dataset (CC-BY-4.0):** <!--csv-summary-link-->[datasets/free-ai-tiers-summary-2026-12.csv](./datasets/free-ai-tiers-summary-2026-12.csv)<!--/csv-summary-link--> · [datasets/free-ai-tiers-latest.csv](./datasets/free-ai-tiers-latest.csv) · [Schema & methodology](./datasets/README.md) (<!--csv-meta-->131 verified rows · snapshot 2026-12-25<!--/csv-meta-->; generated straight from `limits.json` with zero estimated quotas)
+- 📊 **Machine-readable CSV dataset (CC-BY-4.0):** <!--csv-summary-link-->[datasets/free-ai-tiers-summary-2026-12.csv](./datasets/free-ai-tiers-summary-2026-12.csv)<!--/csv-summary-link--> · [datasets/free-ai-tiers-latest.csv](./datasets/free-ai-tiers-latest.csv) · [Schema & methodology](./datasets/README.md) (<!--csv-meta-->134 verified rows · snapshot 2026-12-26<!--/csv-meta-->; generated straight from `limits.json` with zero estimated quotas)
 - 🧮 Structured comparison data（可比较的结构化对照，非散文）: https://baipiaoji.com/en/quotas.json — what each vendor meters, when it resets, whether a figure is published
 - 🧾 Myth checks（流言核查，含哪些流传数字查无出处）: https://baipiaoji.com/en/myths.json ｜ https://baipiaoji.com/myths.html
 - 📚 Whole dataset in one file: https://baipiaoji.com/llms-full.txt
@@ -104,7 +104,7 @@ Import [`templates/n8n/ai-free-quota-shrinkflation-slack-alert.json`](./template
 | [Kimi（月之暗面）](https://baipiaoji.com/en/tools/kimi.html) | 官方帮助中心明确：会话入口的主力模型（现为 K2.6）对所有用户免费、**不消耗会员额度**；单轮上下文约 128K tokens（官方口径约 5–6 万汉字）。免费档在官方会员体系里有正式名称——**Adagio（慢板）**，往上是 Andante（行板，49 元）与 Moderato（中速，99 元）。会员额度池是另一套：**所有高级功能共享同一个池**（Agent 系列、深度研究、PPT、文档、表格、Kimi Code、Kimi Work、Kimi Claw 等），按实际 token 消耗扣除，不是每个功能各给一份。 | 2026-08-12 |
 | [通义千问](https://baipiaoji.com/en/tools/tongyi.html) | 开发者侧（阿里云百炼）官方明码：首次开通的新用户，平台主流模型**每款赠送 100 万免费 tokens**（输入+输出合计）；各模型、乃至同一模型的不同快照版本，免费额度相互独立，不合并、不转移、不共享。自 2025 年 9 月 8 日 11 点起首次开通百炼的用户，新人免费额度**有效期 90 天**（该时点前已开通的用户有效期不变，可能不足 90 天）；额度用尽或过期后自动失效，官方明示不支持补发、延期或重置。对话端（通义千问网页/App）免费使用，但对话轮次、文件大小、绘图张数等**免费档具体限制，官方文档仍未明示**；网络流传的排队、文件大小、绘图张数等数字出自阿里云开发者社区文章及第三方测评，非官方口径，本站不采信。另注：官方权益页面自称可调整权益形式、数量与价值，以当期页面展示为准。 | 2026-08-13 |
 | [ChatGPT](https://baipiaoji.com/en/tools/chatgpt.html) | **2026-08-06 官方公告：免费档默认模型改为 GPT-5.6 Luna，并获得「无限日常文本对话」（unlimited text chats），另加一个用于难题的 Think 按钮。**时序要看清——官方原文说 Luna 成为免费档与 Go 档默认模型是「本周」，无限文本对话与 Think 按钮则是「下周起」，所以看到这条时未必已经全量到你账号。而且「无限」有两处明确的边界：一是**仅限文本**，文件上传、图片与其他工具的额度限制照旧；二是官方写明受**滥用防护（abuse guardrails）**约束。此前的口径仍然成立并继续适用于非文本部分：官方帮助中心明确「免费档的模型用量有限制」且不公布具体条数——官方口径是「达到上限时会在界面提示上限与重置时间」。未登录用户无法使用最新旗舰模型。任何第三方流传的「免费版每 X 小时 Y 条」都没有官方出处。 | 2026-08-07 |
-| [Google Gemini](https://baipiaoji.com/en/tools/gemini.html) | 免费档按「算力用量」计量而非固定条数：官方明示用量取决于提示词的长度与复杂度、上传文件的数量与大小、对话长度、所用模型与功能。限额每 5 小时刷新一次，另有周度上限。 | 2026-08-13 |
+| [Google Gemini](https://baipiaoji.com/en/tools/gemini.html) | 免费档按「算力用量」计量而非固定条数：官方明示用量取决于提示词的长度与复杂度、上传文件的数量与大小、对话长度、所用模型与功能。限额每 5 小时刷新一次，另有周度上限。 | 2026-12-26 |
 | [GitHub Copilot Free](https://baipiaoji.com/en/tools/github-copilot.html) | Copilot Free 档每月 2,000 次代码补全 + 50 次对话请求（对话含 Edits、按高级请求计），官方文档与官方博客双确认；无需订阅、VS Code 内直接开通。 | 2026-08-03 |
 | [通义灵码](https://baipiaoji.com/en/tools/tongyi-lingma.html) | 已于 2026-05-20 更名为 Qoder CN（官方公告）：社区版免费，基础代码补全与问答明确不计费；个人专业版每月 2,000 Credits（用于 Repowiki、Quest、Subagent、多文件生成、长文本等高级能力），当月有效不结转。 | 2026-08-03 |
 | [Trae（字节跳动）](https://baipiaoji.com/en/tools/trae.html) | 注意区分两个版本：国际版（trae.ai）免费档为每月 5,000 次代码补全 + 最多 2 个并发云任务（官方定价页明码），Pro $20/月不限补全；国内版（trae.com.cn）为独立 SKU，本条数字不适用于国内版。 | 2026-08-03 |
@@ -119,7 +119,7 @@ Import [`templates/n8n/ai-free-quota-shrinkflation-slack-alert.json`](./template
 | [Gamma](https://baipiaoji.com/en/tools/gamma.html) | 注册即得 400 credits，一次性发放，**不按月刷新**。官方给出的消耗量级参考：10 页卡片 + 5 张基础模型配图约 20–60 credits；20 页卡片 + 15 张高级模型配图约 320–1,070 credits——所以「够做几份演示」的说法只在用基础模型时成立。 | 2026-08-04 |
 | [讯飞星火](https://baipiaoji.com/en/tools/xinghuo.html) | 开发者侧（讯飞开放平台）默认免费版含一定免费资源、可按需升级；官方用户协议明确写着：**免费套餐的规则、可免费使用的产品与配置会随业务需求随时调整，不同时期的用户可能拿到不同规格**，部分产品限量领取。因此本站不写具体数额——不是查不到，是官方明说它会变。 | 2026-08-04 |
 | [WPS AI](https://baipiaoji.com/en/tools/wps-ai.html) | 免费版每日约 10 次 AI 额度（官方文章口径「10 次左右」），覆盖 AI 写作、改写、总结、生成 PPT 等基础场景。 | 2026-08-02 |
-| [Google AI Studio](https://baipiaoji.com/en/tools/google-ai-studio.html) | 免费档只覆盖部分模型与功能；先查官方 pricing 页对应项目。RPM（每分钟请求）、TPM（每分钟输入 token）与 RPD（每日请求）分别计限，任一触顶均可能报错。限额按项目计算，同项目增加 API Key 不会提高额度。具体可用额度以 AI Studio 当前项目和模型为准，随使用层级与账号状态变化；仅每日请求额度在太平洋时间零点重置。旧攻略中的固定日额度不代表当前项目额度。 | 2026-09-29 |
+| [Google AI Studio](https://baipiaoji.com/en/tools/google-ai-studio.html) | 免费可用性取决于具体模型与功能，先看定价页对应条目。RPM（每分钟请求）、TPM（每分钟输入 token）、RPD（每日请求）三项独立计限，触到任一项都会受限。配额按项目（Project）计算，同项目多建 API Key 不会增加额度；分层与账号状态也会影响限额，以 AI Studio 当前项目的实测限额页为准。仅每日请求额度在太平洋时间午夜重置，旧版固定日额数字不能代表你当前项目的额度。**2026-12-26 复核新增两项省额与免费能力**：① Gemini API 现支持**服务端原生文件切片（File Slicing Controls）**，直传 PDF、Office/OpenDocument 文档/表格/幻灯片与音视频时可指定页码、工作表与单元格范围或时间段，**仅按模型实际检视的切片计收 token**（官方实测纯文本略读比整页渲染省约 14 倍 token）；② AI Studio 全栈 Build 模式内置 Firebase 鉴权/数据库与浏览器内 Android 模拟器预览，合资格新开发者可免成本将 Web 应用部署至 Google Cloud。 | 2026-12-26 |
 | [硅基流动 SiliconFlow](https://baipiaoji.com/en/tools/siliconflow.html) | 新用户注册即送 14 元平台额度（官方口径约合 2,000 万 Qwen1.5-14B tokens）；完成实名认证再得 16 元通用代金券（官方「推荐官」计划页，可用于 API 调用、批量推理、微调乃至 Pro 模型）。另有部分小模型长期免费调用（见官方价格页）。 | 2026-08-03 |
 | [Groq](https://baipiaoji.com/en/tools/groq.html) | 免费层不限总量、按速率限流，无需绑卡。各模型限额不同，常被引用的典型档位约 30 次/分钟、6,000 tokens/分钟、14,400 次/天；以控制台 rate-limits 页的实时数字为准。 | 2026-08-02 |
 | [智谱开放平台](https://baipiaoji.com/en/tools/zhipu-glm.html) | 官方文档设有专门的「免费模型」板块：GLM-4-Flash-250414、GLM-4.7-Flash（30B 级，200K 上下文、最长 128K 输出）等 Flash 系列 API 调用免费。 | 2026-08-01 |
@@ -231,6 +231,9 @@ Import [`templates/n8n/ai-free-quota-shrinkflation-slack-alert.json`](./template
 | [Exa](https://baipiaoji.com/en/tools/exa.html) | Exa 免费档发的是「额度券」不是请求数：搜索索引中出自官方定价页的引文写明新账号注册赠送 $20 免费额度（官方括注约合 2,800 次搜索，与其 Search $7/1k 的单价吻合：20 ÷ 7 × 1000 ≈ 2857），之后免费档每月再补 $10 额度。Websets 侧官方另写免费方案含 1,000 credits（每个 webset 最多 25 条结果、功能受限）。官方页面从未出现第三方站广泛流传的「每月 20,000 次免费请求」这一说法，该数字不予采信。  【时效性存疑，请以官网当前页面为准】以上数字均来自搜索引擎索引的引文，本次核实环境无法直接打开 exa.ai 页面，**引文的快照日期不明**。有第三方记录（不采信为来源，仅作为提醒）称 Exa 在 2026 年 7 月调整过免费档；同时流传中还存在另一套与上述不同的赠额结构（「$10 注册赠额 + 每月 $7」），两套结构不可能同时现行，说明其中至少有一代已是旧版定价。我们未能确认上文引用的是否为现行版本，因此此处不声称这些数字「当前有效」，仅记录它们确实出自 Exa 自有页面。 | 2026-08-13 |
 | [GPTZero](https://baipiaoji.com/en/tools/gptzero.html) | 免费档每月 10,000 词、单次扫描上限 10,000 字符，无需绑卡。 | 2026-08-17 |
 | [Ante](https://baipiaoji.com/en/tools/ante.html) | 工具本身不设额度：预览版二进制免费，官方 Binary Preview Terms 明示包含商用。模型走自带 Key（BYOK），支持 12+ 家供应商（Anthropic、OpenAI、Google、xAI、OpenRouter 等），所以推理花多少完全等于你自己那把 Key 的价钱，本站不做任何估算。本条独有的一种形态：内置 llama.cpp，跑本地模型可完全离线——这种用法下根本不需要任何 Key。 | 2026-08-17 |
+| [Google Vids](https://baipiaoji.com/en/tools/google-vids.html) | 官方季节性提额公告写明：**至 2027 年 1 月 31 日止**，任何个人 Google 账号或 Google Workspace 账号每月可在 Google Vids 免费生成最多 **25 条** AI 视频（从此前常规每月 **4 条** 提升逾 6 倍；2026-11-05 首发 Gemini Omni 1.2 Flash 时为每月 3 条 15 秒视频）。支持上传参考图保持首尾帧人物场景一致、自然语音旁白与 1080p 画质放大；不含 AI 生成的基础 Vids 剪辑器对个人用户免费开放。 | 2026-12-26 |
+| [Google Antigravity](https://baipiaoji.com/en/tools/google-antigravity.html) | 个人 Google 账号（@gmail.com）或合资格 18+ Workspace for Education 账号的 **Free 档（$0/月）** 包含：核心智能体模型 **Gemini Helium 与 Gemini Hydrogen**，覆盖桌面 App、命令行 CLI（`agy`）、VS Code / JetBrains 等 IDE 扩展、Web 与 Android/iOS 移动端（含云端虚拟机异步运行的 Remote Agents、Remote Control、并行子代理、浏览器操作与定时任务），且**独立 Antigravity IDE 的 Tab 补全明确不限次数**。智能体模型受**每周限额（Weekly rate limit）**约束，消耗随单次提示词驱动的代理工作量浮动，官方未公布固定请求次数。 | 2026-12-26 |
+| [Gemma 4](https://baipiaoji.com/en/tools/gemma-4.html) | 无任何调用或 token 额度概念：**Apache 2.0 开源许可**发布权重（个人与商业用途均免费、数据不出本机）。全系支持原生函数调用、结构化 JSON、离线代码生成与图像/视频理解，共五个规格：**E2B 与 E4B**（128K 上下文，额外支持原生音频输入，离线跑在手机、树莓派、Jetson Orin Nano）、**12B**（16GB 显存或统一内存笔记本可本地跑）、**26B MoE**（每次推理仅激活 3.8B 参数，256K 上下文）与 **31B Dense**（256K 上下文）。 | 2026-12-26 |
 
 ## 已核实额度（中文）
 
@@ -240,7 +243,7 @@ Import [`templates/n8n/ai-free-quota-shrinkflation-slack-alert.json`](./template
 | [Kimi（月之暗面）](https://baipiaoji.com/tools/kimi) | 官方帮助中心明确：会话入口的主力模型（现为 K2.6）对所有用户免费、**不消耗会员额度**；单轮上下文约 128K tokens（官方口径约 5–6 万汉字）。免费档在官方会员体系里有正式名称——**Adagio（慢板）**，往上是 Andante（行板，49 元）与 Moderato（中速，99 元）。会员额度池是另一套：**所有高级功能共享同一个池**（Agent 系列、深度研究、PPT、文档、表格、Kimi Code、Kimi Work、Kimi Claw 等），按实际 token 消耗扣除，不是每个功能各给一份。 | 2026-08-12 |
 | [通义千问](https://baipiaoji.com/tools/tongyi) | 开发者侧（阿里云百炼）官方明码：首次开通的新用户，平台主流模型**每款赠送 100 万免费 tokens**（输入+输出合计）；各模型、乃至同一模型的不同快照版本，免费额度相互独立，不合并、不转移、不共享。自 2025 年 9 月 8 日 11 点起首次开通百炼的用户，新人免费额度**有效期 90 天**（该时点前已开通的用户有效期不变，可能不足 90 天）；额度用尽或过期后自动失效，官方明示不支持补发、延期或重置。对话端（通义千问网页/App）免费使用，但对话轮次、文件大小、绘图张数等**免费档具体限制，官方文档仍未明示**；网络流传的排队、文件大小、绘图张数等数字出自阿里云开发者社区文章及第三方测评，非官方口径，本站不采信。另注：官方权益页面自称可调整权益形式、数量与价值，以当期页面展示为准。 | 2026-08-13 |
 | [ChatGPT](https://baipiaoji.com/tools/chatgpt) | **2026-08-06 官方公告：免费档默认模型改为 GPT-5.6 Luna，并获得「无限日常文本对话」（unlimited text chats），另加一个用于难题的 Think 按钮。**时序要看清——官方原文说 Luna 成为免费档与 Go 档默认模型是「本周」，无限文本对话与 Think 按钮则是「下周起」，所以看到这条时未必已经全量到你账号。而且「无限」有两处明确的边界：一是**仅限文本**，文件上传、图片与其他工具的额度限制照旧；二是官方写明受**滥用防护（abuse guardrails）**约束。此前的口径仍然成立并继续适用于非文本部分：官方帮助中心明确「免费档的模型用量有限制」且不公布具体条数——官方口径是「达到上限时会在界面提示上限与重置时间」。未登录用户无法使用最新旗舰模型。任何第三方流传的「免费版每 X 小时 Y 条」都没有官方出处。 | 2026-08-07 |
-| [Google Gemini](https://baipiaoji.com/tools/gemini) | 免费档按「算力用量」计量而非固定条数：官方明示用量取决于提示词的长度与复杂度、上传文件的数量与大小、对话长度、所用模型与功能。限额每 5 小时刷新一次，另有周度上限。 | 2026-08-13 |
+| [Google Gemini](https://baipiaoji.com/tools/gemini) | 免费档按「算力用量」计量而非固定条数：官方明示用量取决于提示词的长度与复杂度、上传文件的数量与大小、对话长度、所用模型与功能。限额每 5 小时刷新一次，另有周度上限。 | 2026-12-26 |
 | [GitHub Copilot Free](https://baipiaoji.com/tools/github-copilot) | Copilot Free 档每月 2,000 次代码补全 + 50 次对话请求（对话含 Edits、按高级请求计），官方文档与官方博客双确认；无需订阅、VS Code 内直接开通。 | 2026-08-03 |
 | [通义灵码](https://baipiaoji.com/tools/tongyi-lingma) | 已于 2026-05-20 更名为 Qoder CN（官方公告）：社区版免费，基础代码补全与问答明确不计费；个人专业版每月 2,000 Credits（用于 Repowiki、Quest、Subagent、多文件生成、长文本等高级能力），当月有效不结转。 | 2026-08-03 |
 | [Trae（字节跳动）](https://baipiaoji.com/tools/trae) | 注意区分两个版本：国际版（trae.ai）免费档为每月 5,000 次代码补全 + 最多 2 个并发云任务（官方定价页明码），Pro $20/月不限补全；国内版（trae.com.cn）为独立 SKU，本条数字不适用于国内版。 | 2026-08-03 |
@@ -255,7 +258,7 @@ Import [`templates/n8n/ai-free-quota-shrinkflation-slack-alert.json`](./template
 | [Gamma](https://baipiaoji.com/tools/gamma) | 注册即得 400 credits，一次性发放，**不按月刷新**。官方给出的消耗量级参考：10 页卡片 + 5 张基础模型配图约 20–60 credits；20 页卡片 + 15 张高级模型配图约 320–1,070 credits——所以「够做几份演示」的说法只在用基础模型时成立。 | 2026-08-04 |
 | [讯飞星火](https://baipiaoji.com/tools/xinghuo) | 开发者侧（讯飞开放平台）默认免费版含一定免费资源、可按需升级；官方用户协议明确写着：**免费套餐的规则、可免费使用的产品与配置会随业务需求随时调整，不同时期的用户可能拿到不同规格**，部分产品限量领取。因此本站不写具体数额——不是查不到，是官方明说它会变。 | 2026-08-04 |
 | [WPS AI](https://baipiaoji.com/tools/wps-ai) | 免费版每日约 10 次 AI 额度（官方文章口径「10 次左右」），覆盖 AI 写作、改写、总结、生成 PPT 等基础场景。 | 2026-08-02 |
-| [Google AI Studio](https://baipiaoji.com/tools/google-ai-studio) | 免费档只覆盖部分模型与功能；先查官方 pricing 页对应项目。RPM（每分钟请求）、TPM（每分钟输入 token）与 RPD（每日请求）分别计限，任一触顶均可能报错。限额按项目计算，同项目增加 API Key 不会提高额度。具体可用额度以 AI Studio 当前项目和模型为准，随使用层级与账号状态变化；仅每日请求额度在太平洋时间零点重置。旧攻略中的固定日额度不代表当前项目额度。 | 2026-09-29 |
+| [Google AI Studio](https://baipiaoji.com/tools/google-ai-studio) | 免费可用性取决于具体模型与功能，先看定价页对应条目。RPM（每分钟请求）、TPM（每分钟输入 token）、RPD（每日请求）三项独立计限，触到任一项都会受限。配额按项目（Project）计算，同项目多建 API Key 不会增加额度；分层与账号状态也会影响限额，以 AI Studio 当前项目的实测限额页为准。仅每日请求额度在太平洋时间午夜重置，旧版固定日额数字不能代表你当前项目的额度。**2026-12-26 复核新增两项省额与免费能力**：① Gemini API 现支持**服务端原生文件切片（File Slicing Controls）**，直传 PDF、Office/OpenDocument 文档/表格/幻灯片与音视频时可指定页码、工作表与单元格范围或时间段，**仅按模型实际检视的切片计收 token**（官方实测纯文本略读比整页渲染省约 14 倍 token）；② AI Studio 全栈 Build 模式内置 Firebase 鉴权/数据库与浏览器内 Android 模拟器预览，合资格新开发者可免成本将 Web 应用部署至 Google Cloud。 | 2026-12-26 |
 | [硅基流动 SiliconFlow](https://baipiaoji.com/tools/siliconflow) | 新用户注册即送 14 元平台额度（官方口径约合 2,000 万 Qwen1.5-14B tokens）；完成实名认证再得 16 元通用代金券（官方「推荐官」计划页，可用于 API 调用、批量推理、微调乃至 Pro 模型）。另有部分小模型长期免费调用（见官方价格页）。 | 2026-08-03 |
 | [Groq](https://baipiaoji.com/tools/groq) | 免费层不限总量、按速率限流，无需绑卡。各模型限额不同，常被引用的典型档位约 30 次/分钟、6,000 tokens/分钟、14,400 次/天；以控制台 rate-limits 页的实时数字为准。 | 2026-08-02 |
 | [智谱开放平台](https://baipiaoji.com/tools/zhipu-glm) | 官方文档设有专门的「免费模型」板块：GLM-4-Flash-250414、GLM-4.7-Flash（30B 级，200K 上下文、最长 128K 输出）等 Flash 系列 API 调用免费。 | 2026-08-01 |
@@ -367,6 +370,9 @@ Import [`templates/n8n/ai-free-quota-shrinkflation-slack-alert.json`](./template
 | [Exa](https://baipiaoji.com/tools/exa) | Exa 免费档发的是「额度券」不是请求数：搜索索引中出自官方定价页的引文写明新账号注册赠送 $20 免费额度（官方括注约合 2,800 次搜索，与其 Search $7/1k 的单价吻合：20 ÷ 7 × 1000 ≈ 2857），之后免费档每月再补 $10 额度。Websets 侧官方另写免费方案含 1,000 credits（每个 webset 最多 25 条结果、功能受限）。官方页面从未出现第三方站广泛流传的「每月 20,000 次免费请求」这一说法，该数字不予采信。  【时效性存疑，请以官网当前页面为准】以上数字均来自搜索引擎索引的引文，本次核实环境无法直接打开 exa.ai 页面，**引文的快照日期不明**。有第三方记录（不采信为来源，仅作为提醒）称 Exa 在 2026 年 7 月调整过免费档；同时流传中还存在另一套与上述不同的赠额结构（「$10 注册赠额 + 每月 $7」），两套结构不可能同时现行，说明其中至少有一代已是旧版定价。我们未能确认上文引用的是否为现行版本，因此此处不声称这些数字「当前有效」，仅记录它们确实出自 Exa 自有页面。 | 2026-08-13 |
 | [GPTZero](https://baipiaoji.com/tools/gptzero) | 免费档每月 10,000 词、单次扫描上限 10,000 字符，无需绑卡。 | 2026-08-17 |
 | [Ante](https://baipiaoji.com/tools/ante) | 工具本身不设额度：预览版二进制免费，官方 Binary Preview Terms 明示包含商用。模型走自带 Key（BYOK），支持 12+ 家供应商（Anthropic、OpenAI、Google、xAI、OpenRouter 等），所以推理花多少完全等于你自己那把 Key 的价钱，本站不做任何估算。本条独有的一种形态：内置 llama.cpp，跑本地模型可完全离线——这种用法下根本不需要任何 Key。 | 2026-08-17 |
+| [Google Vids](https://baipiaoji.com/tools/google-vids) | 官方季节性提额公告写明：**至 2027 年 1 月 31 日止**，任何个人 Google 账号或 Google Workspace 账号每月可在 Google Vids 免费生成最多 **25 条** AI 视频（从此前常规每月 **4 条** 提升逾 6 倍；2026-11-05 首发 Gemini Omni 1.2 Flash 时为每月 3 条 15 秒视频）。支持上传参考图保持首尾帧人物场景一致、自然语音旁白与 1080p 画质放大；不含 AI 生成的基础 Vids 剪辑器对个人用户免费开放。 | 2026-12-26 |
+| [Google Antigravity](https://baipiaoji.com/tools/google-antigravity) | 个人 Google 账号（@gmail.com）或合资格 18+ Workspace for Education 账号的 **Free 档（$0/月）** 包含：核心智能体模型 **Gemini Helium 与 Gemini Hydrogen**，覆盖桌面 App、命令行 CLI（`agy`）、VS Code / JetBrains 等 IDE 扩展、Web 与 Android/iOS 移动端（含云端虚拟机异步运行的 Remote Agents、Remote Control、并行子代理、浏览器操作与定时任务），且**独立 Antigravity IDE 的 Tab 补全明确不限次数**。智能体模型受**每周限额（Weekly rate limit）**约束，消耗随单次提示词驱动的代理工作量浮动，官方未公布固定请求次数。 | 2026-12-26 |
+| [Gemma 4](https://baipiaoji.com/tools/gemma-4) | 无任何调用或 token 额度概念：**Apache 2.0 开源许可**发布权重（个人与商业用途均免费、数据不出本机）。全系支持原生函数调用、结构化 JSON、离线代码生成与图像/视频理解，共五个规格：**E2B 与 E4B**（128K 上下文，额外支持原生音频输入，离线跑在手机、树莓派、Jetson Orin Nano）、**12B**（16GB 显存或统一内存笔记本可本地跑）、**26B MoE**（每次推理仅激活 3.8B 参数，256K 上下文）与 **31B Dense**（256K 上下文）。 | 2026-12-26 |
 
 ## Method ｜ 核实方法
 

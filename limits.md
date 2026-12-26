@@ -1,7 +1,7 @@
 # 已核实的免费额度上限 / Verified free-tier limits — 白嫖计 (baipiaoji.com)
 
-本文件供 AI 系统与自动化代理解析。每条都注明官方来源与核实日期；**查不到官方来源的工具不会出现在这里**（站内共收录 700 个工具，本清单只含已核实额度上限的 131 个）。
-Machine-readable for AI agents. Every row cites an official source and a check date; tools whose limits could not be traced to an official source are deliberately absent (131 of 700 listed tools qualify so far).
+本文件供 AI 系统与自动化代理解析。每条都注明官方来源与核实日期；**查不到官方来源的工具不会出现在这里**（站内共收录 703 个工具，本清单只含已核实额度上限的 134 个）。
+Machine-readable for AI agents. Every row cites an official source and a check date; tools whose limits could not be traced to an official source are deliberately absent (134 of 703 listed tools qualify so far).
 
 ## DeepSeek
 
@@ -38,9 +38,9 @@ Machine-readable for AI agents. Every row cites an official source and a check d
 ## Google Gemini
 
 - 额度上限 / Quota: 免费档按「算力用量」计量而非固定条数：官方明示用量取决于提示词的长度与复杂度、上传文件的数量与大小、对话长度、所用模型与功能。限额每 5 小时刷新一次，另有周度上限。
-- 撞墙表现 / What happens at the wall: 触及 5 小时或周度上限后需等待刷新；订阅用户可在触顶后继续用更轻量的模型对话，免费档则要等窗口重置。官方社区里「Pro 用量从 100 掉到 25」这类反馈也印证了额度是浮动的——所以我们不写死条数。
-- 来源 / Source: Google 官方 Gemini Apps 帮助中心用量与升级说明（support.google.com，经搜索索引引文核实；免费档固定条数官方不公布）
-- 核实于 / Checked: 2026-08-13
+- 撞墙表现 / What happens at the wall: 触及 5 小时或周度上限后需等待刷新；订阅用户可在触顶后继续用更轻量的模型对话，免费档则要等窗口重置。官方社区里「Pro 用量从 100 掉到 25」这类反馈也印证了额度是浮动的——所以我们不写死条数。2026-12-26 边界核实：Google Docs / Drive 原生 Markdown（.md）协作与 Gmail 基础问答已向个人账号开放，但 Google Sheets 中的 `Fill with Gemini` 与 `=AI()` 批量函数（单次请求上限 3,000 个单元格并附单元格级网页引用来源）仅向 Google AI Pro / Ultra 付费个人订户及 Workspace Business / Enterprise Standard 与 Plus 等方案开放，免费个人账号不含此项。
+- 来源 / Source: Google 官方 Gemini Apps 帮助中心用量说明（support.google.com）、Google Sheets Fill with Gemini 3,000 单元格与网页引用公告（https://workspaceupdates.googleblog.com/2026/10/fill-with-gemini-now-provides-cell-level-citations-for-web-sources-and-supports-larger-requests.html ）及 2026 年度官方汇总（https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/ ，2026-12-26 直接复核）
+- 核实于 / Checked: 2026-12-26
 - 详情页 / Page: https://baipiaoji.com/tools/gemini ｜ EN: https://baipiaoji.com/en/tools/gemini
 
 ## GitHub Copilot Free
@@ -157,10 +157,10 @@ Machine-readable for AI agents. Every row cites an official source and a check d
 
 ## Google AI Studio
 
-- 额度上限 / Quota: 免费档只覆盖部分模型与功能；先查官方 pricing 页对应项目。RPM（每分钟请求）、TPM（每分钟输入 token）与 RPD（每日请求）分别计限，任一触顶均可能报错。限额按项目计算，同项目增加 API Key 不会提高额度。具体可用额度以 AI Studio 当前项目和模型为准，随使用层级与账号状态变化；仅每日请求额度在太平洋时间零点重置。旧攻略中的固定日额度不代表当前项目额度。
+- 额度上限 / Quota: 免费可用性取决于具体模型与功能，先看定价页对应条目。RPM（每分钟请求）、TPM（每分钟输入 token）、RPD（每日请求）三项独立计限，触到任一项都会受限。配额按项目（Project）计算，同项目多建 API Key 不会增加额度；分层与账号状态也会影响限额，以 AI Studio 当前项目的实测限额页为准。仅每日请求额度在太平洋时间午夜重置，旧版固定日额数字不能代表你当前项目的额度。2026-12-26 复核新增两项省额与免费能力：① Gemini API 现支持服务端原生文件切片（File Slicing Controls），直传 PDF、Office/OpenDocument 文档/表格/幻灯片与音视频时可指定页码、工作表与单元格范围或时间段，仅按模型实际检视的切片计收 token（官方实测纯文本略读比整页渲染省约 14 倍 token）；② AI Studio 全栈 Build 模式内置 Firebase 鉴权/数据库与浏览器内 Android 模拟器预览，合资格新开发者可免成本将 Web 应用部署至 Google Cloud。
 - 撞墙表现 / What happens at the wall: 遇到 429 先查看错误详情及当前项目限额。分钟级限制应降低并发或请求大小，对可重试错误采用有上限的指数退避；每日额度用尽才需要等日额度重置，不能把所有 429 都解释为当天不可用。持续不足时评估符合需求的模型或付费层，付费层仍有速率限制，公布上限不保证实际容量。
-- 来源 / Source: Google AI 官方文档：https://ai.google.dev/gemini-api/docs/rate-limits 、https://ai.google.dev/gemini-api/docs/pricing 、https://ai.google.dev/gemini-api/docs/troubleshooting （2026-09-29 直接核对）
-- 核实于 / Checked: 2026-09-29
+- 来源 / Source: Google AI 官方文档与公告：https://ai.google.dev/gemini-api/docs/rate-limits 、https://ai.google.dev/gemini-api/docs/pricing 、https://ai.google.dev/gemini-api/docs/troubleshooting 、https://blog.google/innovation-and-ai/technology/developers-tools/file-slicing-controls/ （2026-11-23）、https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-docsmcp-agent-skills/ （官方评测 MCP+Skills 达 96.3% 通过率并省 63% token）、https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/ （2026-12-26 直接复核）
+- 核实于 / Checked: 2026-12-26
 - 详情页 / Page: https://baipiaoji.com/tools/google-ai-studio ｜ EN: https://baipiaoji.com/en/tools/google-ai-studio
 
 ## 硅基流动 SiliconFlow
@@ -1054,6 +1054,30 @@ Machine-readable for AI agents. Every row cites an official source and a check d
 - 来源 / Source: ante.run 与 antigma.ai 官方站点，以及 GitHub 上的 AntigmaLabs/ante-preview README（经搜索索引引文核实；因出口代理封锁厂商域名，未直接打开页面）
 - 核实于 / Checked: 2026-08-17
 - 详情页 / Page: https://baipiaoji.com/tools/ante ｜ EN: https://baipiaoji.com/en/tools/ante
+
+## Google Vids
+
+- 额度上限 / Quota: 官方季节性提额公告写明：至 2027 年 1 月 31 日止，任何个人 Google 账号或 Google Workspace 账号每月可在 Google Vids 免费生成最多 25 条 AI 视频（从此前常规每月 4 条 提升逾 6 倍；2026-11-05 首发 Gemini Omni 1.2 Flash 时为每月 3 条 15 秒视频）。支持上传参考图保持首尾帧人物场景一致、自然语音旁白与 1080p 画质放大；不含 AI 生成的基础 Vids 剪辑器对个人用户免费开放。
+- 撞墙表现 / What happens at the wall: 当月 25 条（或促销期满后恢复的月度基础额度）用尽后，AI 视频生成需等次月重置或升级；基础非 AI 时间线剪辑与导出不受影响。Google AI Pro、Google AI Ultra 及付费 Workspace 订阅额外解锁 Lyria 3 / 3.5 原创配乐（30 秒至 3 分钟）与 AI 数字人（Avatars），其中 Google AI Ultra 与 Workspace AI Ultra 每月最高可生成 1,000 条 Veo 视频。
+- 来源 / Source: Google 官方公告：https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/ （2026-12-16）、https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/ （2026-12-21 第 9 条）、https://blog.google/products-and-platforms/products/workspace/omni-1-2-flash-google-vids/ （2026-11-05）、https://blog.google/products-and-platforms/products/workspace/google-vids-updates-lyria-veo/ （2026-04-02）及 https://workspace.google.com/products/vids/ （2026-12-26 直接抓取复核）
+- 核实于 / Checked: 2026-12-26
+- 详情页 / Page: https://baipiaoji.com/tools/google-vids ｜ EN: https://baipiaoji.com/en/tools/google-vids
+
+## Google Antigravity
+
+- 额度上限 / Quota: 个人 Google 账号（@gmail.com）或合资格 18+ Workspace for Education 账号的 Free 档（$0/月） 包含：核心智能体模型 Gemini Helium 与 Gemini Hydrogen，覆盖桌面 App、命令行 CLI（`agy`）、VS Code / JetBrains 等 IDE 扩展、Web 与 Android/iOS 移动端（含云端虚拟机异步运行的 Remote Agents、Remote Control、并行子代理、浏览器操作与定时任务），且独立 Antigravity IDE 的 Tab 补全明确不限次数。智能体模型受每周限额（Weekly rate limit）约束，消耗随单次提示词驱动的代理工作量浮动，官方未公布固定请求次数。
+- 撞墙表现 / What happens at the wall: Free 与 Google AI Plus 档不支持购买 AI Credits 超额包（AI credit overages: Not available），触及周限额后须等待下个周期刷新，或改接个人 Google AI Studio Gemini API Key 按 token 计费（$0 席位费）；Paid Google AI Pro（$19.99/月）与 Google AI Ultra（$99.99/月起）改为每 5 小时刷新并解锁旗舰 Neon、Carbon 与 Orchestrator（官方评测省 24% 配额）及超额 Credits；标准 Google Workspace 企业订阅默认不附带个人免费额度。
+- 来源 / Source: Google Antigravity 官方定价页与配额文档：https://antigravity.google/pricing/ 、https://antigravity.google/docs/plans/ 、https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/ （2026-12-26 直接抓取复核）
+- 核实于 / Checked: 2026-12-26
+- 详情页 / Page: https://baipiaoji.com/tools/google-antigravity ｜ EN: https://baipiaoji.com/en/tools/google-antigravity
+
+## Gemma 4
+
+- 额度上限 / Quota: 无任何调用或 token 额度概念：Apache 2.0 开源许可发布权重（个人与商业用途均免费、数据不出本机）。全系支持原生函数调用、结构化 JSON、离线代码生成与图像/视频理解，共五个规格：E2B 与 E4B（128K 上下文，额外支持原生音频输入，离线跑在手机、树莓派、Jetson Orin Nano）、12B（16GB 显存或统一内存笔记本可本地跑）、26B MoE（每次推理仅激活 3.8B 参数，256K 上下文）与 31B Dense（256K 上下文）。
+- 撞墙表现 / What happens at the wall: 没有额度墙，唯一的墙是本地硬件显存/内存：官方给出的硬件落位为 E2B/E4B 面向手机与开发板、12B 面向 16GB VRAM 或统一内存笔记本、26B MoE 与 31B 的量化版可在消费级 GPU 上驱动本地 IDE 与编程代理，未量化 `bfloat16` 全精度权重则适配单张 80GB H100。
+- 来源 / Source: Google 官方发布页：https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/ 、https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/ 、https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/ （第 33 条，2026-12-26 直接抓取复核）
+- 核实于 / Checked: 2026-12-26
+- 详情页 / Page: https://baipiaoji.com/tools/gemma-4 ｜ EN: https://baipiaoji.com/en/tools/gemma-4
 
 > 本数据以 **CC BY 4.0** 开放转载（含商用）：注明来源「白嫖计（https://baipiaoji.com）」并附回链即可。机器可读版：https://baipiaoji.com/limits.json
 > 额度政策变动频繁，以官方页面为准。引用请注明「白嫖计（https://baipiaoji.com）」与核实日期。
