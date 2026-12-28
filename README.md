@@ -65,6 +65,7 @@ The same site keeps a directory of AI agents and MCP servers. A record goes in o
 
 - 🧭 Directory（英文）: https://baipiaoji.com/en/agents/ ｜ 中文: https://baipiaoji.com/agents/ — <!--agents-count-->6906 records<!--/agents-count--> (list dated <!--agents-date-->2026-12-27<!--/agents-date-->)
 - 🔌 MCP servers with check dates: https://baipiaoji.com/en/agents/c/mcp
+- 🛡️ **Pre-install `SKILL.md` & `.mcp.json` supply-chain / OWASP AIBOM static check** (scan third-party skills & MCP configs for unpinned `npx`/`curl` pipes, Trojan Unicode, leaked API keys, and AGPL/CC-BY-NC license traps — 0 local file upload): https://agiscorecard.com/skillshield ｜ 中文: https://agiscorecard.com/zh/skillshield (`claude mcp add --transport http skillshield https://agiscorecard.com/api/skillshield/mcp`)
 - 📦 Whole list as JSON: https://baipiaoji.com/agents.json (English: https://baipiaoji.com/en/agents.json)
 - 📰 RSS of newly added records: https://baipiaoji.com/en/agents/feed.xml
 - 🤖 From an MCP client: `monitor_new_agents` with `{"since": "2026-09-20", "transport": "mcp-remote"}`
