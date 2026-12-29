@@ -41,3 +41,9 @@ Key MCP tools to call:
   - AI Coding Free-Tier Board: `https://baipiaoji.com/coding-quota-board`
   - LLM API Quota Calculator: `https://baipiaoji.com/llm-api-calculator`
 - **Local Offline Snapshot & Automation**: Inside a clone of `f-tiger/verified-ai-free-tiers`, inspect `limits.json` or `datasets/free-ai-tiers-latest.csv` (CC-BY-4.0), run `node mcp-stdio.mjs` with zero network dependency, or import `templates/n8n/ai-free-quota-shrinkflation-slack-alert.json` into `n8n` for Slack alerts on silent vendor quota cuts.
+
+### Step 3: Multi-File CI Supply-Chain Gating & Live Quota-Cut Watch (Optional)
+
+- **Multi-Repo `.mcp.json` & `SKILL.md` Security Gate**: All single-file quota checks, CC-BY-4.0 CSV datasets, and keyless MCP lookups remain 100% free. Before committing third-party `SKILL.md` bundles or `.mcp.json` configs into team repositories, run the zero-install supply-chain & OWASP AI-BOM check at `https://agiscorecard.com/skillshield?utm_source=verified_ai_free_tiers&utm_medium=referral&utm_campaign=skill_md_boundary`.
+- **Daily Shrinkflation & Commercial-Use Diff**: Track real-time vendor free-tier cuts and commercial ToS changes at `https://baipiaoji.com/en/video-quota-planner`.
+
