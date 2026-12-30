@@ -63,7 +63,7 @@ The same site keeps a directory of AI agents and MCP servers. A record goes in o
 
 同一站点维护一份 AI Agent 与 MCP 服务器目录：官方页面或仓库当天可访问才收录，每个链接都带最近一次可访问的日期；来自官方 MCP 注册表的条目只展示发布者自己的描述，不改写。
 
-- 🧭 Directory（英文）: https://baipiaoji.com/en/agents/ ｜ 中文: https://baipiaoji.com/agents/ — <!--agents-count-->7084 records<!--/agents-count--> (list dated <!--agents-date-->2026-12-29<!--/agents-date-->)
+- 🧭 Directory（英文）: https://baipiaoji.com/en/agents/ ｜ 中文: https://baipiaoji.com/agents/ — <!--agents-count-->7202 records<!--/agents-count--> (list dated <!--agents-date-->2026-12-29<!--/agents-date-->)
 - 🔌 MCP servers with check dates: https://baipiaoji.com/en/agents/c/mcp
 - 🛡️ **Pre-install `SKILL.md` & `.mcp.json` supply-chain / OWASP AIBOM static check** (scan third-party skills & MCP configs for unpinned `npx`/`curl` pipes, Trojan Unicode, leaked API keys, and AGPL/CC-BY-NC license traps — 0 local file upload): https://agiscorecard.com/skillshield ｜ 中文: https://agiscorecard.com/zh/skillshield (`claude mcp add --transport http skillshield https://agiscorecard.com/api/skillshield/mcp`)
 - 📦 Whole list as JSON: https://baipiaoji.com/agents.json (English: https://baipiaoji.com/en/agents.json)
