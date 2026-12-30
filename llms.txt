@@ -1,0 +1,11 @@
+# Verified AI Free Tiers, Coding API Quotas & 78%-Savings Hybrid Video Credit Calculator
+
+> Stop burning 100% of video and coding budgets on blind 1080p retries. Compare daily-probed free API tiers (Gemini, Claude, DeepSeek, Groq, SiliconFlow) and calculate exact hybrid code-layer + low-res pre-viz credit savings.
+
+Base URL: https://f-tiger.github.io/verified-ai-free-tiers/
+
+## Core Diagnostics & Benchmarks
+- [Interactive Hub](./index.html): Daily-Verified LLM Coding API Free Quotas & 14-Platform AI Video Commercial Rights Matrix
+- [Primary Live Tool](https://baipiaoji.com/en/video-quota-planner?utm_source=github_pages&utm_medium=dr85_microsite&utm_campaign=verified_free_tiers)
+- [Secondary Benchmark / Guide](https://baipiaoji.com/c/api?utm_source=github_pages&utm_medium=dr85_microsite)
+- [Open-Source Repository](https://github.com/f-tiger/verified-ai-free-tiers)
